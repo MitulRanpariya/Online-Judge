@@ -5,10 +5,7 @@ const path = require("path");
 const { default: PQueue } = require("p-queue");
 const queue = new PQueue({ concurrency: 1 });
 
-let PATH_INIT = path.join(
-  "C:/Users/meetp/OneDrive/Desktop/projects/Online-judge/judge",
-  "/submissions/"
-);
+let PATH_INIT = path.join("C:/Projects/Online_Judge/Online-judge/judge","/submissions/");
 
 const execute = function (
   language,
@@ -19,7 +16,7 @@ const execute = function (
   timeMemoryfileName
 ) {
   const codefileName = "solution." + language;
-  return `docker run --rm -v="${filename}":/${codefileName}/ -v="${testfileName}":/testcase.txt/ -v="${outputfileName}":/output.txt/ -v="${timeMemoryfileName}":/timeMemory.txt/ online-judge ${language} output.txt timeMemory.txt ${problem.time} ${problem.memory}`;
+  return `docker run --rm -v="${filename}":/${codefileName} -v="${testfileName}":/testcase.txt -v="${outputfileName}":/output.txt -v="${timeMemoryfileName}":/timeMemory.txt online-judge ${language} output.txt timeMemory.txt ${problem.time} ${problem.memory}`;
 };
 
 const test = function (problem, submission, op, callback) {

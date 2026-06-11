@@ -19,5 +19,6 @@ ENV PATH="$JAVA_HOME/bin:${PATH}"
 RUN apk add python3 py3-pip \
 && apk add --upgrade bash
 
+RUN sed -i 's/\r$//' ./run.sh
 RUN chmod +x ./run.sh
-ENTRYPOINT ./run.sh
+ENTRYPOINT ["/bin/bash", "./run.sh"]

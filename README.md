@@ -1,114 +1,91 @@
-# Online-Judge
-> #### An Online-judge system based on Node and React (MERN Stack). 
-## Features
-- [x] Authentication and Authorization
-- [x] Submit your code
-- [x] Test your code
-- [x] Results shows Time (Sec) and Memory (MB)
-- [x] Verdicts
-    * Time Limit Exceeded (TLE)  ![](https://www.codechef.com/misc/clock_error.png)
-    * Memory Limit Exceeded (MLE)  ![](https://www.codechef.com/misc/runtime-error.png)
-    * Compilation Error (CE)  ![](https://s3.amazonaws.com/codechef_shared/misc/alert-icon.gif)
-    * Runtime Error (RTE)  ![](https://www.codechef.com/misc/runtime-error.png)
-    * Wrong Answer (WA)  ![](https://www.codechef.com/misc/cross-icon.gif)
-    * Accepted (AC)  ![](https://www.codechef.com/misc/tick-icon.gif)
-- [x] See your submissions
-- [x] Filter problems based on tags
-- [x] Search problems by name
-- [x] Dashboard for Statistics
-- [x] Create Coding Problems
-- [ ] E-mail verification
-- [ ] Forgot password
-- [ ] Leaderboard
+# Algorithmic Online Judge Platform
 
-## Supported Languages
-* C
-* C++ 11/14/17 (GCC)
-* Java 8
-* Python 3
+An Online-judge system based on Node.js, React (MERN Stack), and Spring Boot (Java).
 
-## Prerequisite
-+ Docker Desktop
-+ Node.js
+## 📖 Project Overview
+The Online Judge is a full-stack web application that allows users to practice coding by solving algorithmic problems. It features a complete end-to-end system where users can view problems, write and submit code in various languages (C, C++, Java, Python), and get instant feedback on their solutions. The platform also provides user authentication, submission history, and a dashboard for performance statistics.
 
-## Env Variables
+The application adopts a service-oriented microservices architecture, separating the client interface, business logic backend, and the code execution engine to ensure scalability and security.
 
-> #### In judge/config/config.js:
+## ✨ Features
+- **Authentication and Authorization**: Secure JWT-based login/signup.
+- **Code Submission & Evaluation**: Write code in C, C++ 11/14/17, Java 8, or Python 3.
+- **Sandboxed Execution**: Isolated code execution engine utilizing Docker and Alpine Linux to safely compile and evaluate untrusted user code submissions.
+- **Verdicts & Results**: Shows Execution Time (Sec) and Memory (MB). Supports standard verdicts: Time Limit Exceeded (TLE), Memory Limit Exceeded (MLE), Compilation Error (CE), Runtime Error (RTE), Wrong Answer (WA), Accepted (AC).
+- **Submission History**: Track past submissions and verdicts.
+- **Problem Filtering & Search**: Filter problems based on tags or search by name.
+- **Interactive Dashboard**: View individual statistics and charts.
+- **Problem Creation**: Admins/Authorized users can create custom coding problems with test cases.
 
-```
-PORT = 5000
-JWT_PRIVATE_KEY = <Your_JWT_Token>
-BACK_SERVER_URL = <Spring_Server_URL>
-```
+## 💻 Tech Stack
+- **Frontend (Client):** React.js, JavaScript, HTML, CSS, axios, react-bootstrap, styled-components, react-ace
+- **Backend API Server:** Java 17, Spring Boot, Spring Security, MongoDB
+- **Judge Server (Execution Engine):** Node.js, Express.js, Docker, shelljs
 
-## Setup Locally
-### Make sure to install docker in your machine.
+## 🛠️ Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (must be running before starting the Judge server)
+- [Node.js](https://nodejs.org/)
+- [Java 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html) & Maven (for the Spring Boot server)
+- [MongoDB](https://www.mongodb.com/) (running locally or cloud instance)
 
-> #### Start Docker Desktop
+## 🚀 Setup & Installation (Running Locally)
 
+### 1. Clone the repository
 ```bash
-git clone https://github.com/meetpatel0963/Online-judge.git
-cd online-judge
+git clone https://github.com/MitulRanpariya/Online-judge.git
+cd Online-judge
 ```
-### Client
-> #### In client/src/config/config.js:
-#### Change BACK_SERVER_URL="http://localhost:<spring_server_port>" 
-#### Change JUDGE_URL="http://localhost:<judge_server_port>"
 
+### 2. Client (React Frontend)
+Navigate to the `client` directory and configure the environment:
+1. In `client/src/config/config.js` (or `.env` if applicable), make sure to configure:
+   - `BACK_SERVER_URL="http://localhost:8080"` (Spring Server Port)
+   - `JUDGE_URL="http://localhost:5000"` (Judge Server Port)
+2. Install dependencies and start the React app:
 ```bash
 cd client
 npm install
 npm start
 ```
+The client will run on `http://localhost:3000`.
 
-### Server
-> #### Start Spring Boot Server
-#### Change PATH_INIT={{Path to Server Directory}} in judge/judge.js
+### 3. Backend API Server (Spring Boot)
+Navigate to the `server` directory:
+1. Update your MongoDB connection string in `server/src/main/resources/application.properties` if necessary (look for `spring.data.mongodb.uri`).
+2. Start the Spring Boot server using Maven:
+```bash
+cd server
+mvn spring-boot:run
+```
+The Spring server will run on `http://localhost:8080`.
+
+### 4. Judge Server (Node.js & Docker)
+Navigate to the `judge` directory. Make sure **Docker Desktop is running**.
+
+1. Configure the environment variables. Update `judge/config/config.js` or `judge/config/config.env`:
+```env
+PORT=5000
+JWT_PRIVATE_KEY=<Your_JWT_Token>
+BACK_SERVER_URL=http://localhost:8080
+```
+2. Update the absolute path to your submissions directory. Look for `let PATH_INIT = ...` in `judge/judge.js` and set it to your absolute path (e.g. `C:/Projects/Online_Judge/Online-judge/judge/submissions/`).
+3. Prepare the environment, build the Docker image, and start the server:
 ```bash
 cd judge
 mkdir submissions
 npm install
+
+# Build the execution sandbox docker image
 cd docker
-docker build -t <Image_Name> .
+docker build -t online-judge .
 cd ..
+
+# Start the Judge Server
 npm start
 ```
-### Make sure to start Docker Desktop before the command npm start. 
+The Judge Server will run on `http://localhost:5000`.
 
-🎉 And that's it! You will now be able to visit <a href="http://localhost:3000/">http://localhost:3000/</a> URL and see your application up and running.
+🎉 **And that's it!** You can now visit `http://localhost:3000` to see your application up and running locally.
 
-## Snapshots
-### SignIn
-![SignIn](./images/signin.png)
-### SignUp
-![SignUp](./images/signup.png)
-### ProblemSet
-![Problem](./images/problemset.png)
-### Problem Page
-![Problem](./images/problem1.png)
-![Problem](./images/problem2.png)
-### Code Editor
-![Problem](./images/codeeditor.png)
-### Results
-![Results](./images/results.png)
-### Add Problem Page
-![AddProblem](./images/addproblem1.PNG)
-![AddProblem](./images/addproblem2.PNG)
-### User Submissions
-![My Submission](./images/usersubmission.png)
-### User Submission Modal
-![Modal](./images/modal.png)
-### Dashboard Charts
-![Dashboard](./images/dashboard1.png)
-### Dashboard Charts
-![Dashboard](./images/dashboard2.png)
-
-
-## Thanks
-+ I'd appreciate a star if you find this helpful.
-
-
-## License
-
+## 📝 License
 [MIT](http://opensource.org/licenses/MIT)
-

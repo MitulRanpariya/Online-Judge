@@ -1,0 +1,33 @@
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Scratch and Test Files
+solution.java
+solution.cpp
+solution.c
+solution.py
+testcases.txt
+
+# Media and Documents (if not intended for tracking)
+*.pdf
+Workflow.jpeg
+
+# Directories
+node_modules/
+build/
+dist/
+target/
+*.env
+
+# Submissions directory for judge
+judge/submissions/
